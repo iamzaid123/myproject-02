@@ -1,0 +1,292 @@
+// ...existing code...
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zaid Ali Shaikh — Portfolio</title>
+  <style>
+    :root{
+      --bg:#f7f7f8;
+      --card:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --accent:#111827;
+      --accent-2:#2563eb;
+      --glass: rgba(255,255,255,0.6);
+    }
+    [data-theme="dark"]{
+      --bg:#0b1220;
+      --card:#071126;
+      --text:#e6eef8;
+      --muted:#9aa9bf;
+      --accent:#9bd1ff;
+      --accent-2:#60a5fa;
+      --glass: rgba(255,255,255,0.03);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,Segoe UI,Arial,system-ui;
+      background:linear-gradient(180deg,var(--bg),#ffffff 60%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:28px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap{max-width:980px;width:100%}
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:24px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:var(--text);
+    }
+    .logo{
+      width:56px;height:56px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent-2),var(--accent));
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;
+      box-shadow:0 6px 18px rgba(2,6,23,0.08);
+      flex-shrink:0;
+    }
+
+    nav a{
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+    }
+    .actions{display:flex;align-items:center;gap:10px}
+
+    .hero{
+      background:var(--card);
+      border-radius:12px;
+      padding:28px;
+      display:flex;
+      gap:24px;
+      align-items:center;
+      box-shadow:0 10px 30px rgba(2,6,23,0.06);
+      margin-bottom:20px;
+    }
+
+    .hero .left{flex:1;text-align:left}
+    h1{margin:0;font-size:28px}
+    p.lead{margin:8px 0;color:var(--muted)}
+
+    .cta{
+      display:inline-block;margin-top:12px;padding:10px 18px;border-radius:8px;
+      background:var(--accent-2);color:#fff;text-decoration:none;font-weight:700;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:10px;padding:18px;
+      box-shadow:0 8px 24px rgba(2,6,23,0.04);
+    }
+
+    .projects{display:flex;flex-direction:column;gap:12px}
+    .project{
+      display:flex;align-items:flex-start;gap:12px;
+      border-radius:8px;padding:12px;background:linear-gradient(180deg,transparent, var(--glass));
+    }
+    .project .meta{font-size:13px;color:var(--muted)}
+    .skills{display:flex;flex-direction:column;gap:10px}
+    .skill{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+    .bar{height:8px;border-radius:999px;background:#e6eef8;overflow:hidden;margin-top:6px}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));}
+
+    form.contact{display:flex;flex-direction:column;gap:10px}
+    input,textarea{
+      padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.07);background:transparent;color:var(--text);
+      outline:none;font-size:14px;
+    }
+    button{padding:10px 14px;border-radius:8px;border:0;background:var(--accent-2);color:#fff;font-weight:700}
+
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media (max-width:760px){
+      .grid{grid-template-columns:1fr}
+      .hero{flex-direction:column;align-items:flex-start}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="page">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">ZS</div>
+        <div>
+          <div style="font-weight:800">Zaid Ali Shaikh</div>
+          <div style="font-size:12px;color:var(--muted)">Developer • Learner • Tech Enthusiast</div>
+        </div>
+      </a>
+
+      <div class="actions">
+        <nav aria-label="primary navigation">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button id="themeToggle" title="Toggle theme" style="padding:8px;border-radius:8px;border:0;background:transparent">
+          🌙
+        </button>
+        <a class="cta" href="#" id="githubLink" target="_blank" rel="noopener">My GitHub</a>
+      </div>
+    </header>
+
+    <section class="hero" role="region" aria-label="Introduction">
+      <div class="left">
+        <h1>Zaid Ali Shaikh</h1>
+        <p class="lead">Full-stack developer building simple, accessible web apps. Currently exploring modern frontend tooling and open-source collaboration.</p>
+        <a class="cta" href="#projects">View projects</a>
+      </div>
+      <div style="width:180px;text-align:center">
+        <img alt="Avatar" src="https://via.placeholder.com/140" style="width:140px;height:140px;border-radius:12px;object-fit:cover;display:block;margin:0 auto 8px" />
+        <div style="font-size:13px;color:var(--muted)">Available for freelance & collaboration</div>
+      </div>
+    </section>
+
+    <main>
+      <div class="grid">
+        <section id="projects" class="card projects" aria-label="Projects">
+          <h2 style="margin:0 0 6px 0">Selected projects</h2>
+
+          <div class="project">
+            <div style="width:56px;height:56px;border-radius:8px;background:linear-gradient(90deg,#60a5fa,#2563eb);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700">P1</div>
+            <div style="flex:1">
+              <div style="font-weight:700">Responsive Portfolio</div>
+              <div class="meta">A minimal, responsive portfolio template with theme toggle and optimized images.</div>
+              <div style="margin-top:8px"><a href="#" style="font-size:13px;color:var(--accent-2)">View repo →</a></div>
+            </div>
+          </div>
+
+          <div class="project">
+            <div style="width:56px;height:56px;border-radius:8px;background:linear-gradient(90deg,#f97316,#ef4444);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700">P2</div>
+            <div style="flex:1">
+              <div style="font-weight:700">Task Tracker</div>
+              <div class="meta">Small full-stack app for tracking tasks with authentication and REST API.</div>
+              <div style="margin-top:8px"><a href="#" style="font-size:13px;color:var(--accent-2)">View demo →</a></div>
+            </div>
+          </div>
+
+        </section>
+
+        <aside id="skills" class="card">
+          <h3 style="margin:0 0 8px 0">Skills</h3>
+          <div class="skills">
+            <div>
+              <div class="skill"><span>HTML & CSS</span><span>90%</span></div>
+              <div class="bar"><i style="width:90%"></i></div>
+            </div>
+            <div>
+              <div class="skill"><span>JavaScript</span><span>80%</span></div>
+              <div class="bar"><i style="width:80%"></i></div>
+            </div>
+            <div>
+              <div class="skill"><span>React / Frontend</span><span>75%</span></div>
+              <div class="bar"><i style="width:75%"></i></div>
+            </div>
+            <div>
+              <div class="skill"><span>Node / Backend</span><span>70%</span></div>
+              <div class="bar"><i style="width:70%"></i></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="contact" class="card" style="margin-top:18px">
+        <h3 style="margin:0 0 8px 0">Contact</h3>
+        <form class="contact" onsubmit="submitContact(event)" aria-label="Contact form">
+          <input id="name" placeholder="Your name" required />
+          <input id="email" type="email" placeholder="Your email" required />
+          <textarea id="message" rows="4" placeholder="Message" required></textarea>
+          <div style="display:flex;gap:8px">
+            <button type="submit">Send message</button>
+            <a href="mailto:your-email@example.com" style="align-self:center;color:var(--accent-2);font-size:14px">Or email directly</a>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div>Built by Zaid Ali Shaikh • <span id="year"></span> • <a href="#" id="githubFooter">GitHub</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // basic theme toggle persisted to localStorage
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const githubLink = document.getElementById('githubLink');
+    const githubFooter = document.getElementById('githubFooter');
+
+    // update these to your actual GitHub profile
+    const GITHUB_URL = 'https://github.com/'; // <-- replace with your GitHub URL
+    githubLink.href = GITHUB_URL;
+    githubFooter.href = GITHUB_URL;
+
+    function setTheme(t){
+      if(t === 'dark') root.setAttribute('data-theme','dark');
+      else root.removeAttribute('data-theme');
+      localStorage.setItem('theme', t);
+      toggle.textContent = t === 'dark' ? '☀️' : '🌙';
+    }
+
+    toggle.addEventListener('click', () => {
+      const current = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // initialize theme
+    setTheme(localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+    // contact form (simple client-side demo)
+    function submitContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){ alert('Please fill all fields.'); return; }
+      // For a real site: send data to server or use a service (Formspree, Netlify, etc.)
+      alert('Thanks, ' + name + '! This demo does not send messages. Replace the handler to integrate a backend.');
+      e.target.reset();
+    }
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // smooth link behavior
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const targetId = a.getAttribute('href').slice(1);
+        if(!targetId) return;
+        const el = document.getElementById(targetId);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>
+// ...existing code...
